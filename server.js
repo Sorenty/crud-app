@@ -16,9 +16,12 @@ app.use(express.static(path.join(__dirname, 'client')));
 
 // Настройки подключения
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL || 'postgresql://postgres:12@localhost:5432/contacts_db',
+  connectionString: process.env.DATABASE_URL,
   ssl: process.env.RENDER ? { rejectUnauthorized: false } : false
 });
+
+module.exports = pool;
+
 
 
 // Создание таблицы при старте (если нет)
