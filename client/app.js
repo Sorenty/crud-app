@@ -33,8 +33,8 @@ async function renderList() {
     const li = document.createElement('li');
     li.className = 'list-item';
     li.textContent = c.name || '(без имени)';
-    li.dataset.id = c._id;
-    li.addEventListener('click', () => loadContact(c._id));
+    li.dataset.id = c.id;
+    li.addEventListener('click', () => loadContact(c.id));
     contactsList.appendChild(li);
   });
 }
@@ -43,7 +43,7 @@ async function loadContact(id) {
   const res = await fetch(`${API}/${id}`);
   if (!res.ok) { showMessage('Ошибка загрузки контакта'); return; }
   const c = await res.json();
-  contactIdInput.value = c._id || '';
+  contactIdInput.value = c.id || '';
   nameInput.value = c.name || '';
   emailInput.value = c.email || '';
   phoneInput.value = c.phone || '';

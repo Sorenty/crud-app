@@ -16,7 +16,7 @@ app.use(express.static(path.join(__dirname, 'client')));
 
 // Настройки подключения
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: process.env.DATABASE_URL || 'postgresql://postgres:12@localhost:5432/contacts_db',
   ssl: process.env.RENDER ? { rejectUnauthorized: false } : false
 });
 
