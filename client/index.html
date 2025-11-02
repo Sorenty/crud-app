@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRUD App - Contacts</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Телефонная книга — CRUD</h1>
+
+    <div class="row">
+      <div class="col left">
+        <h2>Контакты</h2>
+        <ul id="contactsList" class="list"></ul>
+        <button id="btnNew">Новый контакт</button>
+      </div>
+
+      <div class="col right">
+        <h2 id="formTitle">Детали контакта</h2>
+        <form id="contactForm">
+          <input type="hidden" id="contactId" />
+          <label>Имя</label>
+          <input id="name" required />
+          <label>Эл. почта</label>
+          <input id="email" />
+          <label>Телефон</label>
+          <input id="phone" />
+          <div class="actions">
+            <button type="submit" id="saveBtn">Сохранить</button>
+            <button type="button" id="deleteBtn" class="danger">Удалить</button>
+          </div>
+        </form>
+        <div id="msg" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
